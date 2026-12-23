@@ -1,0 +1,164 @@
+/* ===== My Family Funds — Apple-style UI (shared by every module) =====
+   Light + dark. Rides on the shared theme variables / MFFTheme, so it
+   follows the theme chosen in Settings (or the system mode when none). */
+html[data-theme="navy"]:root{
+  --bg:#F2F2F7;--bg-deep:#F2F2F7;--surface:#fff;--ink:#1C1C1E;--ink-soft:#6C6C70;--ink-faint:#8E8E93;
+  --line:rgba(60,60,67,.14);--border:rgba(60,60,67,.14);--muted:#6C6C70;
+  --a-accent:#0A7AFF;--a-pos:#1E9E4A;--a-neg:#E0303F;--a-fill:rgba(118,118,128,.12);--a-seg-on:#fff;
+  --a-tag-fg:#13795B;--a-tag-bg:rgba(53,169,142,.14);
+  --shadow-card:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);--shadow-hero:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05);
+  --radius-l:20px;--radius-m:14px;
+  /* modules with their own variable names */
+  --vbg:#F2F2F7;--vsf:#fff;--vink:#1C1C1E;--vsoft:#6C6C70;--vfaint:#8E8E93;--vline:rgba(60,60,67,.14);
+  --text:#1C1C1E;--text-soft:#6C6C70;--text-faint:#8E8E93;--surface-2:#F2F2F7;--surface-3:#E5E5EA;
+}
+html[data-theme="dark"]:root{
+  --primary:#3A7DF0;--navy:#3A7DF0;--primary-light:#6F9BFF;--a-accent:#0A84FF;--a-pos:#30D158;--a-neg:#FF6B6B;--a-fill:rgba(255,255,255,.08);--a-seg-on:rgba(255,255,255,.18);
+  --a-tag-fg:#6FE0BF;--a-tag-bg:rgba(53,169,142,.2);--line:rgba(255,255,255,.1);--border:rgba(255,255,255,.1);
+  --radius-l:20px;--radius-m:14px;
+  --vbg:#12151C;--vsf:#1B1F29;--vink:#ECEFF5;--vsoft:#B4BBC9;--vfaint:#7E8797;--vline:rgba(255,255,255,.1);
+  --text:#ECEFF5;--text-soft:#B4BBC9;--text-faint:#7E8797;--surface-2:#222736;--surface-3:#2B3140;
+}
+html:not([data-theme="navy"]):not([data-theme="dark"]){
+  --a-accent:var(--primary-light,#3A6C93);--a-pos:#1E9E4A;--a-neg:#E0303F;--a-fill:rgba(118,118,128,.12);--a-seg-on:var(--surface,#fff);
+  --a-tag-fg:#13795B;--a-tag-bg:rgba(53,169,142,.14);
+}
+
+html body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Noto Sans Thai','Prompt',sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;transition:background .25s ease,color .25s ease}
+html body strong,html body .num,html body td,html body th{font-variant-numeric:tabular-nums}
+html body *{-webkit-tap-highlight-color:transparent}
+html body :focus-visible{outline:2px solid var(--a-accent);outline-offset:2px}
+
+/* shell: header / large title */
+html body .mff-topbar .back,html body .pf-back,html body a.back{color:var(--a-accent);opacity:1;font-weight:500;min-height:44px}
+html body .mff-hero .eyebrow{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink-faint);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+html body .mff-hero h1,html body .mff-module h2{font-size:28px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+
+/* shell: cards */
+html body .mff-card,html body .mff-person-card{border:0;border-radius:20px;box-shadow:var(--shadow-card);transition:transform .15s ease,box-shadow .2s ease}
+html body .mff-card:active,html body .mff-person-card:active{transform:scale(.97)}
+html body .mff-card h3{font-size:16px;font-weight:600}
+html body .mff-card p{font-size:12.5px;color:var(--ink-faint)}
+html body .mff-chip{background:var(--a-fill);color:var(--ink-soft)}
+html body .mff-banner,html body .mff-sync-bar{border-radius:14px;border:0;box-shadow:var(--shadow-card)}
+
+/* shell: iOS blur bottom bar */
+html body .mff-bottomnav{background:var(--surface);border-top:.5px solid var(--line);box-shadow:none}
+@supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){
+ html body .mff-bottomnav{background:color-mix(in srgb,var(--surface) 80%,transparent);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+}
+html body .mff-navbtn{min-height:44px;font-weight:500;color:var(--ink-faint);transition:color .2s ease,transform .15s ease}
+html body .mff-navbtn.active{color:var(--a-accent);font-weight:600}
+html body .mff-navbtn:active{transform:scale(.94)}
+
+/* shell: sheets, search */
+html body .mff-sheet-card{border-radius:22px 22px 0 0;box-shadow:0 -8px 40px rgba(0,0,0,.18)}
+html body .mff-sheet-close{background:var(--a-fill);color:var(--ink-soft)}
+html body .mff-search-box{background:var(--a-fill);border-radius:12px}
+html body .mff-search-item,html body .mff-notif-item{border-bottom:.5px solid var(--line)}
+
+/* form controls */
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),html body select,html body textarea{border:.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+html body input:focus,html body select:focus,html body textarea:focus{border-color:var(--a-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--a-accent) 22%,transparent);outline:0}
+
+/* motion */
+@keyframes mffFadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+html body .mff-app>*,html body main{animation:mffFadeIn .3s ease both}
+@media(prefers-reduced-motion:reduce){html body .mff-app>*,html body main{animation:none}html body *{transition:none!important}}
+
+/* dark: fixes for blocks that hard-code light fills */
+html[data-theme="dark"] body .mff-control-strip{background:var(--surface);border:.5px solid var(--line)}
+html[data-theme="dark"] body .hm-card{background:linear-gradient(135deg,#1E3B73,#122244)}
+
+/* ===== My Money + shared "records" components ===== */
+html body .mff-hero-wrap{border-radius:0;box-shadow:none}
+html body .mff-sheet,html body .mff-money-section,html body .mff-money-hub-tile{border:0!important;border-radius:20px;box-shadow:var(--shadow-card)!important}
+html body .mff-sheet-head,html body .mff-sheet-head.income,html body .mff-sheet-head.fixed,html body .mff-sheet-head.variable,html body .mff-sheet-head.summary{display:block;background:var(--ink-faint);color:#fff;font-size:13px;font-weight:700;padding:10px 16px;border-bottom:0}
+html body .mff-sheet-head::before{content:none;display:none}
+html body .mff-sheet-head.income{background:var(--income)}
+html body .mff-sheet-head.fixed{background:var(--expense)}
+html body .mff-sheet-head.variable{background:var(--invest)}
+html body .mff-sheet-head.summary{background:var(--a-accent)}
+html body .mff-sheet{overflow:hidden}
+html body .mff-sheet-row{padding:12px 16px;border-bottom:.5px solid var(--line)}
+html body .mff-sheet-row:last-child{border-bottom:0}
+html body .mff-sheet-row .nm{color:var(--ink-soft);font-weight:500}
+html body .mff-sheet-row.total .nm{color:var(--ink);font-weight:600}
+html body .mff-sheet-row.total .amt.neg{color:var(--a-neg)}
+html body .mff-sheet-row.total .amt.pos{color:var(--a-pos)}
+html body .mff-money-view-row,html body .mff-money-view-row2,html body .mff-field-row{border-bottom:.5px solid var(--line)}
+html body .mff-money-section-total{border-top:.5px solid var(--line)}
+
+/* date navigation */
+html body .mff-month-nav button{border:0!important;background:var(--surface);color:var(--a-accent);box-shadow:var(--shadow-card)}
+html body .mff-month-nav .label{font-size:16px;font-weight:600}
+
+/* buttons */
+html body .mff-edit-trigger,html body .mff-btn-primary{background:var(--a-accent);color:#fff;border:0;border-radius:12px;min-height:48px;font-weight:600}
+html body .mff-btn-ghost{background:var(--a-fill);color:var(--a-accent);border:0;border-radius:12px;min-height:48px;font-weight:600}
+html body .mff-banner button{background:var(--a-accent);border-radius:10px;min-height:36px;font-weight:600}
+html body .mff-sync-bar-btn,html body .mff-sync-dir-btn{border:0!important;background:var(--surface);color:var(--a-accent);box-shadow:var(--shadow-card);font-weight:600}
+html body .mff-modal-add-row,html body .mff-money-add-btn{border:.5px dashed var(--ink-faint);color:var(--a-accent);font-weight:600}
+html body .mff-money-line-row .money-remove,html body .mff-money-line-row2 .money-remove{background:rgba(224,48,63,.12);color:var(--a-neg)}
+
+/* banners / bars */
+html body .mff-banner{background:rgba(255,159,10,.14);border:0;color:#8A5A00}
+html[data-theme="dark"] body .mff-banner{color:#FFD27A}
+html body .mff-sync-bar{background:var(--a-fill);border:0;color:var(--ink-soft)}
+
+/* edit popup */
+html body .mff-modal-section-head,html body .mff-modal-section-head.income,html body .mff-modal-section-head.fixed,html body .mff-modal-section-head.variable{background:var(--a-fill);color:var(--ink-soft);font-size:12px;font-weight:700}
+html body .mff-modal-row{border-bottom:.5px solid var(--line)}
+html body .mff-modal-live-summary{border-top:.5px solid var(--line)}
+html body .mff-modal-row input,html body .mff-modal-row-daily input.edit-amt,html body .mff-modal-row-daily input.edit-note,html body .mff-field-row input,html body .mff-field-row select,html body .mff-field-row textarea,html body .mff-money-line-row select,html body .mff-money-line-row input.money-amount,html body .mff-money-line-row2 select,html body .mff-money-line-row2 .amt-field input{border:.5px solid var(--line);background:var(--surface);color:var(--ink)}
+html body .mff-money-hub-tile .ic{background:var(--a-fill);color:var(--a-accent)}
+
+/* settings: ปุ่ม push ใช้สีเดียวกับปุ่มหลักอื่น */
+html body .mff-sync-all-btn.push{background:var(--a-accent);color:#fff}
+
+/* ===== Desktop: ทุกหน้าใช้ความกว้างเดียวกัน (มือถือไม่เปลี่ยน) ===== */
+:root{--desk-w:900px}
+@media(min-width:900px){
+ html body .mff-app,html body .mff-bottomnav,html body .mff-settings-body{max-width:var(--desk-w)}
+}
+
+/* ===== รูปแบบไอคอน (ตั้งค่าที่ Settings) — ค่าเริ่มต้น circle ไม่มีกฎเพิ่ม ===== */
+html[data-icon-style="rounded"] body .hm-ico,html[data-icon-style="rounded"] body .pf-ico,html[data-icon-style="rounded"] body .menu.menu-grid .ico{border-radius:18px!important}
+html[data-icon-style="squircle"] body .hm-ico,html[data-icon-style="squircle"] body .pf-ico,html[data-icon-style="squircle"] body .menu.menu-grid .ico{border-radius:26px!important}
+html[data-icon-style="solidcircle"] body .hm-ico,html[data-icon-style="solidcircle"] body .pf-ico,html[data-icon-style="solidcircle"] body .menu.menu-grid .ico{border-radius:50%!important;background:var(--tile-ink,#3869C8)!important;border-color:transparent!important;box-shadow:0 5px 12px color-mix(in srgb,var(--tile-ink,#3869C8) 30%,transparent)!important}
+html[data-icon-style="solidcircle"] body .hm-ico svg,html[data-icon-style="solidcircle"] body .pf-ico svg,html[data-icon-style="solidcircle"] body .menu.menu-grid .ico svg{stroke:#fff!important;filter:none!important}
+html[data-icon-style="solidcircle"] body .hm-ico svg .ac,html[data-icon-style="solidcircle"] body .pf-ico svg .ac,html[data-icon-style="solidcircle"] body .menu.menu-grid .ico svg .ac{stroke:#fff!important;opacity:.9}
+html[data-icon-style="solidcircle"] body .hm-ico svg .fl,html[data-icon-style="solidcircle"] body .pf-ico svg .fl,html[data-icon-style="solidcircle"] body .menu.menu-grid .ico svg .fl{fill:rgba(255,255,255,.28)!important;stroke:#fff!important}
+html[data-icon-style="solidsquare"] body .hm-ico,html[data-icon-style="solidsquare"] body .pf-ico,html[data-icon-style="solidsquare"] body .menu.menu-grid .ico{border-radius:22px!important;background:var(--tile-ink,#3869C8)!important;border-color:transparent!important;box-shadow:0 5px 12px color-mix(in srgb,var(--tile-ink,#3869C8) 30%,transparent)!important}
+html[data-icon-style="solidsquare"] body .hm-ico svg,html[data-icon-style="solidsquare"] body .pf-ico svg,html[data-icon-style="solidsquare"] body .menu.menu-grid .ico svg{stroke:#fff!important;filter:none!important}
+html[data-icon-style="solidsquare"] body .hm-ico svg .ac,html[data-icon-style="solidsquare"] body .pf-ico svg .ac,html[data-icon-style="solidsquare"] body .menu.menu-grid .ico svg .ac{stroke:#fff!important;opacity:.9}
+html[data-icon-style="solidsquare"] body .hm-ico svg .fl,html[data-icon-style="solidsquare"] body .pf-ico svg .fl,html[data-icon-style="solidsquare"] body .menu.menu-grid .ico svg .fl{fill:rgba(255,255,255,.28)!important;stroke:#fff!important}
+html[data-icon-style="bare"] body .hm-ico,html[data-icon-style="bare"] body .pf-ico,html[data-icon-style="bare"] body .menu.menu-grid .ico{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+html[data-icon-style="bare"] body .hm-ico svg,html[data-icon-style="bare"] body .pf-ico svg,html[data-icon-style="bare"] body .menu.menu-grid .ico svg{width:42px!important;height:42px!important;max-width:42px;max-height:42px;filter:none!important}
+
+/* ===== v37 polish: forms, buttons, cards, tables ===== */
+html body :is(input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=file]),select,textarea){font-size:16px;border-radius:12px}
+html body .field :is(input,select,textarea){min-height:48px;background:var(--a-fill);border:1px solid transparent;transition:border-color .15s,box-shadow .15s}
+html body .field :is(input,select,textarea):focus{border-color:var(--a-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--a-accent) 22%,transparent);outline:0}
+html body .field input[readonly]{opacity:.7}
+html body .field label{font-size:13px;font-weight:600;color:var(--ink-soft)}
+html body :is(button.primary,button.secondary){min-height:44px;border-radius:12px;font-weight:600;transition:transform .1s,opacity .15s}
+html body button.secondary{background:var(--a-fill);color:var(--a-accent);border-color:transparent}
+html body button:active{transform:scale(.97);opacity:.85}
+html body .panel{border-radius:var(--radius-l,20px)}
+html body .panelhead h2{font-size:22px;letter-spacing:-.01em;line-height:1.3}
+html body .panelhead p{line-height:1.55;color:var(--ink-soft)}
+html body .fund-table-wrap{border:1px solid var(--line);border-radius:var(--radius-m,14px);overflow-x:auto}
+html body .fund-table{width:100%;border-collapse:collapse}
+html body .fund-table th{font-size:12px;font-weight:600;color:var(--ink-soft);background:var(--a-fill)}
+html body .fund-table :is(th,td){padding:10px 8px;border:0;border-bottom:1px solid var(--line)}
+html body .fund-table tbody tr:last-child td{border-bottom:0}
+html body :is(#cmpRows,#bsOut) td+td{text-align:right}
+html body #cmpRows tr:nth-child(2){background:color-mix(in srgb,var(--a-accent) 10%,transparent);font-weight:700}
+html body .bar{height:8px;border-radius:99px;background:var(--a-fill);overflow:hidden}
+html body #bsBox summary{min-height:32px;display:list-item;line-height:32px}
+@media (max-width:600px){
+  html body .panel .actions{display:flex;flex-wrap:wrap;gap:8px}
+  html body .panel .actions>button{flex:1 1 140px}
+}
+@media (prefers-reduced-motion:reduce){html body *{transition:none!important}html body button:active{transform:none}}

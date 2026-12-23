@@ -1,5 +1,30 @@
-const CACHE='pe-league-2026-v38';
-const CORE=['./index.html?v=v38','./manifest.json','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./league-crest.png','./app.js?v=v38'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request).then(res=>{if(res.ok){const copy=res.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}return res;}).catch(()=>caches.match('./index.html?v=v38'))));});
+const CACHE='mff-shell-v128-apple-ui-v41';
+const SHELL=[
+  './index.html','./shell.css','./apple-ui.css','./apple-plan.css','./icon-system.js','./config.js','./data-safety.js','./admin-login.js','./settings-store.js','./themes.js','./reminders.js','./goals-core.js','./privacy-eye.js',
+  './money/index.html','./money/daily.html','./money/monthly.html',
+  './calendar/index.html','./my-plan/index.html','./tools/index.html','./tools/tools.css','./tools/tools.js','./tools/health.js','./tools/supply.js','./tools/tools-sync.js','./bookshelf/index.html','./profile/index.html','./profile/family.html','./profile/business.html','./vault/index.html','./vault/vault-sync.js','./settings/index.html','./notes/index.html','./diary/index.html','./goals/index.html',
+  './portfolio/index.html','./portfolio/dashboard.html','./portfolio/auth-open.js',
+  './portfolio/manifest.json','./manifest.json'
+];
+self.addEventListener('install',e=>{
+  e.waitUntil((async()=>{
+    const c=await caches.open(CACHE);
+    for(const u of SHELL){try{await c.add(u);}catch(_){}}
+    await self.skipWaiting();
+  })());
+});
+self.addEventListener('activate',e=>e.waitUntil((async()=>{const keep=new Set([CACHE]);const keys=await caches.keys();await Promise.all(keys.filter(k=>!keep.has(k)).map(k=>caches.delete(k)));await self.clients.claim();})()));
+self.addEventListener('fetch',e=>{
+  const u=new URL(e.request.url);
+  if(u.origin!==location.origin || e.request.method!=='GET')return;
+  e.respondWith((async()=>{
+    try{
+      const r=await fetch(e.request);
+      if(r.ok){const c=await caches.open(CACHE);c.put(e.request,r.clone()).catch(()=>{});}
+      return r;
+    }catch(_){
+      const hit=await caches.match(e.request);if(hit)return hit;
+      throw _;
+    }
+  })());
+});
